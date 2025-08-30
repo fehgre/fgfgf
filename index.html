@@ -4331,34 +4331,6 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
 <script>
-// ===== ЕДИНАЯ ФУНКЦИЯ ДЛЯ УПРАВЛЕНИЯ КОРЗИНОЙ =====
-function syncStorageCart() {
-  try {
-    // Всегда берем данные из localStorage
-    const savedCart = localStorage.getItem('storageCart');
-    storageCart = savedCart ? JSON.parse(savedCart) : [];
-    
-    // Всегда обновляем UI
-    updateStorageBadge();
-    updateCartIconCount();
-    
-    // Если открыта страница корзины - перерисовываем
-    if (document.getElementById('storage-page') && 
-        document.getElementById('storage-page').style.display !== 'none') {
-      renderStorageCart();
-    }
-    
-    // Если открыта страница товаров - перерисовываем товары
-    if (document.getElementById('productsFeed')) {
-      renderProducts(productsData);
-    }
-    
-  } catch (e) {
-    console.error('Ошибка синхронизации корзины:', e);
-    storageCart = [];
-  }
-}
-
 // Инициализация данных пользователя Telegram
 function initUserData() {
   // Проверяем, что WebApp Telegram доступен
@@ -4479,7 +4451,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
     updateStoragBeadge();
 
-     syncStorageCart();
+       // Синхронизируем корзину при загрузке
+  syncStorageCart();
   }
 });
 
@@ -7769,6 +7742,34 @@ document.addEventListener('DOMContentLoaded', function() {
     
     console.log("Система вибрации активирована");
 });
+
+// ===== ЕДИНАЯ ФУНКЦИЯ ДЛЯ УПРАВЛЕНИЯ КОРЗИНОЙ =====
+function syncStorageCart() {
+  try {
+    // Всегда берем данные из localStorage
+    const savedCart = localStorage.getItem('storageCart');
+    storageCart = savedCart ? JSON.parse(savedCart) : [];
+    
+    // Всегда обновляем UI
+    updateStorageBadge();
+    updateCartIconCount();
+    
+    // Если открыта страница корзины - перерисовываем
+    if (document.getElementById('storage-page') && 
+        document.getElementById('storage-page').style.display !== 'none') {
+      renderStorageCart();
+    }
+    
+    // Если открыта страница товаров - перерисовываем товары
+    if (document.getElementById('productsFeed')) {
+      renderProducts(productsData);
+    }
+    
+  } catch (e) {
+    console.error('Ошибка синхронизации корзины:', e);
+    storageCart = [];
+  }
+}
 
 </script>
 
